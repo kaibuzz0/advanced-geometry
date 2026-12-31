@@ -16,9 +16,11 @@ __author__ = "kaibuzz0"
 
 from .core import E8Structure, E8Transform
 from .analyzer import SymmetryAnalyzer
+from .harmonics import HarmonicTransform
 
 __all__ = [
     "E8Structure",
     "E8Transform", 
     "SymmetryAnalyzer",
+    "HarmonicTransform",
 ]
