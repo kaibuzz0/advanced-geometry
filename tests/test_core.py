@@ -24,6 +24,25 @@ class TestE8Structure:
         e8 = E8Structure()
         assert e8.simple_roots.shape == (8, 8)
     
+    def test_simple_reflections_generate_the_packet_catalog(self):
+        e8 = E8Structure()
+        simple = e8.simple_roots
+        gram = simple @ simple.T
+        assert np.linalg.det(gram) == pytest.approx(1)
+        assert np.max(gram - 2 * np.eye(8)) == 0
+        expected = set(map(tuple, e8.root_lattice))
+        pending = list(map(tuple, simple))
+        found = set(pending)
+        while pending:
+            x = np.array(pending.pop())
+            for normal in simple:
+                y = tuple(x - (x @ normal) * normal)
+                assert y in expected
+                if y not in found:
+                    found.add(y)
+                    pending.append(y)
+        assert found == expected
+
     def test_root_lattice_count(self):
         """Test that root lattice has exactly 240 roots."""
         e8 = E8Structure()

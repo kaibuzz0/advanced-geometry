@@ -65,6 +65,10 @@ still leave five unconstrained dimensions for an arbitrary vector.
 in sample space. The package and archive enumerate the roots in different
 orders, so compare coordinates across projects.
 
+The last two simple roots have changed. Reflecting in the previous
+eight vectors generated only 112 roots. The revised basis generates
+the full 240-row catalog, whose coordinates and order stay unchanged.
+
 Run `python -m pytest -q` with NumPy and pytest installed to reproduce the
 geometry checks for PKT-01 and PKT-03 through PKT-05.
 

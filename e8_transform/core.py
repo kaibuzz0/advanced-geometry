@@ -31,12 +31,13 @@ class E8Structure:
     def _compute_simple_roots(self) -> np.ndarray:
         """Compute the 8 simple roots of E8 using the Dynkin diagram structure."""
         roots = np.zeros((8, 8))
-        # A7 subchain: e_i - e_{i+1} for i = 0,...,6
-        for i in range(7):
+        # Use the signed last link e7 + e8 so that the half-root below
+        # has even sign parity and attaches only to node 5 (one-based).
+        for i in range(6):
             roots[i, i] = 1
             roots[i, i+1] = -1
-        # Additional root connecting to the A7 chain: 1/2*(sum of first 6 with -, then +1/2, +1/2)
-        roots[7] = np.array([-0.5] * 6 + [0.5, 0.5])
+        roots[6, 6:] = 1
+        roots[7] = [-0.5] * 5 + [0.5, 0.5, -0.5]
         return roots
     
     def _compute_root_lattice(self) -> np.ndarray:
