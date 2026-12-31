@@ -2,6 +2,8 @@
 
 A mathematical innovation framework that maps complex functions onto the E8 root lattice to reveal hidden symmetries.
 
+[Research index and symmetry checks](RESEARCH-INDEX.md) · Compare all eight reflections and two ways to project the same 240 roots.
+
 ## The Innovation
 
 **Core Insight:** Functions that appear chaotic in standard complex coordinates reveal latent geometric structure when mapped onto the exceptional Lie group E8.
