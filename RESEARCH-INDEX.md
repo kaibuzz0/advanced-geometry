@@ -4,7 +4,7 @@
 
 ## What is implemented
 
-The [a23ae0c baseline](https://github.com/kaibuzz0/advanced-geometry/tree/a23ae0c4fdd0dd6d2b9c169c761894627f2bfbd9) passed 31 tests. All 34 tests passed with the [three audit checks](tests/test_symmetry_audit.py) included. Run `python3 -m pytest -q` with NumPy and pytest installed.
+The [a23ae0c baseline](https://github.com/kaibuzz0/advanced-geometry/tree/a23ae0c4fdd0dd6d2b9c169c761894627f2bfbd9) passed 31 tests. The [symmetry checks](tests/test_symmetry_audit.py) and [graph checks](tests/test_graph_audit.py) bring the suite to 37 tests. Run `python3 -m pytest -q` with NumPy and pytest installed.
 
 Run `python3 -B audit_symmetry.py` from the repository root to repeat both comparisons. The [read-only audit](audit_symmetry.py) prints JSON with the first failed reflection, counts for every generator and distances in the Coxeter plane. It traces cycles by exact coordinate lookup before counting projected positions and radii rounded to nine decimals.
 
@@ -14,6 +14,12 @@ Run `python3 -B audit_symmetry.py` from the repository root to repeat both compa
 | [E8Transform](e8_transform/core.py) | The complex mapping uses the first two coordinates. On the README’s 121-point square grid for `z²`, the aligned array has rank 2 and six zero columns. The eight-dimensional covariance score is zero even though the two-coordinate round trip is accurate. |
 | [SymmetryAnalyzer](e8_transform/analyzer.py) | Uses a distance threshold and samples up to 100 points under the first four simple reflections. Its group labels are hypotheses. A counterexample appears below. |
 | [HarmonicTransform](e8_transform/harmonics.py) | Signed coefficients recover coordinates over a full aligned cycle with at least nine samples. The optional premix handles unknown ideal circular delays. [Tests](tests/test_harmonics.py) and the [independent integer check](https://github.com/kaibuzz0/e8-mathematical-engine/blob/a785980757d9b3b2434ed2491ef424300d89c9ba/e8_timing.py) cover the finite catalog. The [historical experiment](https://github.com/kaibuzz0/the-sound-of-creation/blob/854f928fbebbf41911f12e5c5340209b769c5da9/sounds-to-matter.json) used the unmixed basis. |
+
+## Check the root graph against Sounds to Matter
+
+Run `python3 -B audit_graph.py` for a local JSON report. The [graph audit](audit_graph.py) doubles the package coordinates, joins vertices at squared distance eight on that scale and counts walks using integer matrix powers. Only opposite roots require three steps. Each of the 240 starting roots has **56 shortest routes** to its opposite. An independent breadth-first traversal checks every start.
+
+With a local copy of [revision 83](https://github.com/kaibuzz0/the-sound-of-creation/blob/8eabb832f6f5f948815076de1483749d755bd43e/sounds-to-matter.json), run `python3 -B audit_graph.py --archive /path/to/sounds-to-matter.json`. All ten result dictionaries from [NBR-01 through NBR-10](https://github.com/kaibuzz0/the-sound-of-creation/blob/8eabb832f6f5f948815076de1483749d755bd43e/studies/geometry.py) matched. The comparison uses coordinate sets and record IDs because the two catalogues order their roots differently. The counts describe the complete unweighted graph.
 
 ## Reproduce the projection comparison
 
