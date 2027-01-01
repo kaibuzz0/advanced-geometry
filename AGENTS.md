@@ -27,3 +27,7 @@ assert np.allclose((roots * roots).sum(axis=1), 2, rtol=0, atol=1e-10)
 ```
 
 A plot or HIVE study that consumes a result should cite this repository's revision, entry point, inputs, baseline and units. Keep visual layout choices separate from calculated distances. In the handoff, provide the command another agent can repeat, what changed against the baseline, and any check that failed or still needs to run.
+
+## ESCAPE handoff
+
+Apply ESCAPE Genesis Gateway V11.1 and ESCAPE Genesis Harmonic Engine to the checks below. For a geometric measurement, pin the root ordering, input, units and numerical tolerance. Run the same summary on a stated control. Preserve both results, including a null result, so the next worker can distinguish a plotting change from a change in the calculation.
