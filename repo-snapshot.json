@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T04:31:29Z",
-  "source_commit": "3b627037b8f638c5968e54f5a5984798030cff3e",
+  "generated_at": "2027-01-01T04:55:26Z",
+  "source_commit": "6de769285a524b6b9b3f39d527abafa18ea367d3",
   "repo": {
     "id": "advanced-geometry",
     "full_name": "kaibuzz0/advanced-geometry",
@@ -162,6 +162,13 @@
   "evidence": [],
   "agent_ops": {},
   "activity": [
+    {
+      "id": "6de769285a524b6b9b3f39d527abafa18ea367d3",
+      "type": "commit",
+      "title": "Document ESCAPE checks and evidence for repository workers",
+      "timestamp": "2026-12-31T20:55:18-08:00",
+      "url": "https://github.com/kaibuzz0/advanced-geometry/commit/6de769285a524b6b9b3f39d527abafa18ea367d3"
+    },
     {
       "id": "3b627037b8f638c5968e54f5a5984798030cff3e",
       "type": "commit",
